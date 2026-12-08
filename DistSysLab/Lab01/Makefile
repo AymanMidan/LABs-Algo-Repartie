@@ -2,6 +2,9 @@
 
 all: critical hook.so process
 
+process: process.c
+	${CC} -O2 -Wall -pthread -o process process.c
+
 hook.so: hook.c
 	${CC} -shared -fPIC -o hook.so hook.c -ldl
 
